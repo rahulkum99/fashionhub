@@ -1,6 +1,7 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Plus, Minus, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { useCart } from '@/contexts/CartContext';
@@ -11,6 +12,9 @@ interface CartSidebarProps {
   isOpen: boolean;
   onClose: () => void;
 }
+
+const isImageUrl = (value: string) =>
+  typeof value === 'string' && (value.startsWith('http://') || value.startsWith('https://'));
 
 const CartSidebar: React.FC<CartSidebarProps> = ({ isOpen, onClose }) => {
   const { items, total, itemCount, updateQuantity, removeItem } = useCart();
@@ -23,21 +27,54 @@ const CartSidebar: React.FC<CartSidebarProps> = ({ isOpen, onClose }) => {
     removeItem(id, size, color);
   };
 
-  return (
+  // Close on Escape
+  const handleEscape = useCallback(
+    (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    },
+    [onClose]
+  );
+
+  useEffect(() => {
+    if (!isOpen) return;
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [isOpen, handleEscape]);
+
+  // Lock body scroll when sidebar is open
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (isOpen) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = prev;
+      };
+    }
+  }, [isOpen]);
+
+  const sidebarContent = (
     <>
-      {/* Overlay */}
+      {/* Overlay - above header (z-50) so cart always on top */}
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-40"
+          className="fixed inset-0 bg-black/50 z-[100]"
           onClick={onClose}
+          onKeyDown={(e) => e.key === 'Enter' && onClose()}
+          role="button"
+          tabIndex={-1}
+          aria-label="Close cart"
         />
       )}
 
-      {/* Sidebar */}
+      {/* Sidebar panel */}
       <div
-        className={`fixed top-0 right-0 h-full w-full max-w-md bg-background shadow-xl z-50 transform transition-transform duration-300 ${
+        className={`fixed top-0 right-0 h-full w-full max-w-md bg-background shadow-xl z-[101] transform transition-transform duration-300 ease-out ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping cart"
       >
         <div className="flex flex-col h-full">
           {/* Header */}
@@ -46,8 +83,10 @@ const CartSidebar: React.FC<CartSidebarProps> = ({ isOpen, onClose }) => {
               Shopping Cart ({itemCount})
             </h2>
             <button
+              type="button"
               onClick={onClose}
               className="p-2 hover:bg-muted rounded-lg transition-colors"
+              aria-label="Close cart"
             >
               <X className="h-5 w-5" />
             </button>
@@ -76,9 +115,17 @@ const CartSidebar: React.FC<CartSidebarProps> = ({ isOpen, onClose }) => {
               <div className="space-y-4">
                 {items.map((item, index) => (
                   <div key={`${item.id}-${item.size}-${item.color}-${index}`} className="flex gap-4 p-4 border border-border rounded-lg">
-                    {/* Product Image */}
-                    <div className="w-16 h-16 bg-gradient-to-br from-primary/10 to-accent/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <span className="text-2xl">{item.image}</span>
+                    {/* Product Image - img supports any URL without next.config */}
+                    <div className="relative w-16 h-16 rounded-lg flex-shrink-0 overflow-hidden bg-muted">
+                      {isImageUrl(item.image) ? (
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <span className="flex items-center justify-center w-full h-full text-2xl">{item.image}</span>
+                      )}
                     </div>
 
                     {/* Product Details */}
@@ -158,6 +205,10 @@ const CartSidebar: React.FC<CartSidebarProps> = ({ isOpen, onClose }) => {
       </div>
     </>
   );
+
+  // Render in portal so sidebar is above header and not affected by parent stacking/overflow
+  if (typeof document === 'undefined') return null;
+  return createPortal(sidebarContent, document.body);
 };
 
 export default CartSidebar;

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { User, ShoppingBag, Heart, MapPin, CreditCard, Settings, LogOut } from 'lucide-react';
+import { User, ShoppingBag, Heart, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { useCart } from '@/contexts/CartContext';
 import { useWishlist } from '@/contexts/WishlistContext';
@@ -16,8 +16,8 @@ const AccountPage = () => {
     { id: 'orders', label: 'Orders', icon: ShoppingBag },
     { id: 'wishlist', label: 'Wishlist', icon: Heart },
     { id: 'addresses', label: 'Addresses', icon: MapPin },
-    { id: 'payments', label: 'Payment Methods', icon: CreditCard },
-    { id: 'settings', label: 'Settings', icon: Settings }
+    { id: 'payments', label: 'Payment Methods', icon: User },
+    { id: 'settings', label: 'Settings', icon: MapPin }
   ];
 
   const orders = [

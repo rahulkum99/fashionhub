@@ -2,11 +2,15 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Heart, Star, ShoppingBag, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { formatPrice } from '@/lib/utils';
 import { useCart } from '@/contexts/CartContext';
 import { useWishlist } from '@/contexts/WishlistContext';
+
+const isImageUrl = (src: string) =>
+  typeof src === 'string' && (src.startsWith('http://') || src.startsWith('https://'));
 
 interface ProductCardProps {
   product: {
@@ -82,8 +86,20 @@ const ProductCard: React.FC<ProductCardProps> = ({
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Product Image */}
-      <div className="relative aspect-square bg-gradient-to-br from-primary/10 to-accent/10 p-8 flex items-center justify-center">
-        <span className="text-6xl">{product.image}</span>
+      <div className="relative aspect-square bg-muted overflow-hidden">
+        {isImageUrl(product.image) ? (
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover"
+          />
+        ) : (
+          <span className="flex items-center justify-center w-full h-full text-6xl bg-gradient-to-br from-primary/10 to-accent/10">
+            {product.image}
+          </span>
+        )}
         
         {/* Badges */}
         <div className="absolute top-3 left-3 flex flex-col gap-2">

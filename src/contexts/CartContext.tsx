@@ -127,8 +127,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         parsedCart.items.forEach((item: CartItem) => {
           dispatch({ type: 'ADD_ITEM', payload: item });
         });
-      } catch (error) {
-        console.error('Error loading cart from localStorage:', error);
+      } catch {
+        // Invalid or corrupted cart data; start fresh
       }
     }
   }, []);

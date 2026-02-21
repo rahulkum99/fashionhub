@@ -2,11 +2,15 @@
 
 import React, { useState } from 'react';
 import { useParams } from 'next/navigation';
+import Image from 'next/image';
 import { Button } from '@/components/ui/Button';
 import { useCart } from '@/contexts/CartContext';
 import { useWishlist } from '@/contexts/WishlistContext';
 import { Heart, Star, Share2, Truck, RotateCcw, Shield } from 'lucide-react';
 import { formatPrice } from '@/lib/utils';
+
+const isImageUrl = (src: string) =>
+  typeof src === 'string' && (src.startsWith('http://') || src.startsWith('https://'));
 
 export default function ProductDetailPage() {
   const params = useParams();
@@ -24,7 +28,10 @@ export default function ProductDetailPage() {
     name: 'Elegant Silk Saree with Zari Work',
     price: 2999,
     originalPrice: 3999,
-    images: ['👘', '👗', '✨', '💫'],
+    images: [
+      'https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?w=800&q=80',
+      'https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?w=800&q=80&fit=crop',
+    ],
     rating: 4.8,
     reviews: 124,
     description: 'A stunning silk saree with intricate zari work, perfect for special occasions. Made with premium quality fabric and traditional craftsmanship.',
@@ -116,8 +123,21 @@ export default function ProductDetailPage() {
         {/* Product Images */}
         <div className="space-y-4">
           {/* Main Image */}
-          <div className="aspect-square bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl flex items-center justify-center text-8xl">
-            {product.images[activeImage]}
+          <div className="relative aspect-square bg-muted rounded-2xl overflow-hidden">
+            {isImageUrl(product.images[activeImage]) ? (
+              <Image
+                src={product.images[activeImage]}
+                alt={product.name}
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+                priority
+              />
+            ) : (
+              <span className="flex items-center justify-center w-full h-full text-8xl">
+                {product.images[activeImage]}
+              </span>
+            )}
           </div>
           
           {/* Thumbnail Images */}
@@ -125,12 +145,25 @@ export default function ProductDetailPage() {
             {product.images.map((image, index) => (
               <button
                 key={index}
+                type="button"
                 onClick={() => setActiveImage(index)}
-                className={`aspect-square bg-gradient-to-br from-primary/10 to-accent/10 rounded-lg flex items-center justify-center text-2xl transition-all ${
+                className={`relative aspect-square rounded-lg overflow-hidden transition-all ${
                   activeImage === index ? 'ring-2 ring-primary' : 'hover:scale-105'
                 }`}
               >
-                {image}
+                {isImageUrl(image) ? (
+                  <Image
+                    src={image}
+                    alt={`${product.name} view ${index + 1}`}
+                    fill
+                    sizes="120px"
+                    className="object-cover"
+                  />
+                ) : (
+                  <span className="flex items-center justify-center w-full h-full text-2xl bg-muted">
+                    {image}
+                  </span>
+                )}
               </button>
             ))}
           </div>

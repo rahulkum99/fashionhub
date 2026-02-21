@@ -5,8 +5,6 @@ import { useParams } from 'next/navigation';
 import ProductGrid from '@/components/product/ProductGrid';
 import ProductFilters from '@/components/product/ProductFilters';
 import { Button } from '@/components/ui/Button';
-import { formatPrice } from '@/lib/utils';
-import { ChevronDown, Grid, List, SlidersHorizontal } from 'lucide-react';
 
 interface Product {
   id: string;
@@ -41,7 +39,7 @@ const CategoryPage = () => {
       name: 'Elegant Silk Saree with Zari Work',
       price: 2999,
       originalPrice: 3999,
-      image: '👘',
+      image: 'https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?w=500&q=80',
       rating: 4.8,
       reviews: 124,
       isNew: true,
@@ -55,7 +53,7 @@ const CategoryPage = () => {
       name: 'Designer Cotton Kurti Set',
       price: 1299,
       originalPrice: 1599,
-      image: '👗',
+      image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&q=80',
       rating: 4.6,
       reviews: 89,
       isNew: false,
@@ -218,16 +216,16 @@ const CategoryPage = () => {
     setActiveFilters({});
   };
 
-  const handleAddToCart = (productId: string) => {
-    console.log('Add to cart:', productId);
+  const handleAddToCart = (_productId: string) => {
+    // Handled by ProductCard via CartContext
   };
 
-  const handleAddToWishlist = (productId: string) => {
-    console.log('Add to wishlist:', productId);
+  const handleAddToWishlist = (_productId: string) => {
+    // Handled by ProductCard via WishlistContext
   };
 
-  const handleQuickView = (productId: string) => {
-    console.log('Quick view:', productId);
+  const handleQuickView = (_productId: string) => {
+    // Could open quick-view modal or navigate to product page
   };
 
   const categoryName = categoryNames[slug] || 'Products';
@@ -291,13 +289,13 @@ const CategoryPage = () => {
                     onClick={() => setViewMode('grid')}
                     className={`p-2 ${viewMode === 'grid' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'}`}
                   >
-                    <Grid className="h-4 w-4" />
+                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect width="7" height="7" x="3" y="3"/><rect width="7" height="7" x="14" y="3"/><rect width="7" height="7" x="14" y="14"/><rect width="7" height="7" x="3" y="14"/></svg>
                   </button>
                   <button
                     onClick={() => setViewMode('list')}
                     className={`p-2 ${viewMode === 'list' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'}`}
                   >
-                    <List className="h-4 w-4" />
+                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
                   </button>
                 </div>
 
@@ -308,7 +306,7 @@ const CategoryPage = () => {
                   onClick={() => setShowFilters(!showFilters)}
                   className="lg:hidden"
                 >
-                  <SlidersHorizontal className="h-4 w-4 mr-2" />
+                  <svg className="h-4 w-4 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><line x1="4" x2="21" y1="21" y2="21"/><line x1="4" x2="21" y1="14" y2="14"/><line x1="4" x2="21" y1="7" y2="7"/><line x1="2" x2="2" y1="21" y2="21"/><line x1="2" x2="2" y1="14" y2="14"/><line x1="2" x2="2" y1="7" y2="7"/></svg>
                   Filters
                 </Button>
               </div>

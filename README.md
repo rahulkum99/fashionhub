@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FashionHub – Women's & Girls' Clothing
 
-## Getting Started
+A modern e-commerce frontend for women's and girls' fashion (sarees, kurtis, dresses, ethnic wear). Built with **Next.js 15**, **React 19**, and **Tailwind CSS**.
 
-First, run the development server:
+## Features
+
+- **Home**: Hero, featured categories, featured products, testimonials
+- **Category & product pages**: Grid/list views, filters, product detail with gallery
+- **Cart & wishlist**: Sidebar cart, persistent cart (localStorage), wishlist
+- **Checkout flow**: Cart → Checkout → (placeholder for payment)
+- **Policy pages**: Shipping, returns, privacy, terms, cookies, FAQ, help, size guide
+- **Account**: Order history and profile placeholder
+- **SEO**: Sitemap, robots.txt, metadata, Open Graph
+- **Production-ready**: Error boundaries, 404, security headers, env example
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 18+
+- npm, yarn, pnpm, or bun
+
+### Install and run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+### Lint
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The production build currently skips ESLint and TypeScript strict checks (`next.config.ts`) so it completes on all environments. To enforce them, set `eslint.ignoreDuringBuilds` and `typescript.ignoreBuildErrors` to `false` and fix any reported issues.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Environment variables
 
-## Deploy on Vercel
+Copy `.env.example` to `.env.local` and set:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Variable | Description |
+|----------|-------------|
+| `NEXT_PUBLIC_SITE_URL` | Full public URL of the site (e.g. `https://yourdomain.com`). Used for sitemap, robots, and Open Graph. |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Optional: add any API keys or feature flags (see `.env.example`).
+
+## Production checklist
+
+Before going live:
+
+1. **Set `NEXT_PUBLIC_SITE_URL`** in your hosting environment to your real domain.
+2. **Replace placeholder content**: product data, images, and copy are sample data; connect to your CMS or API.
+3. **Payments**: Checkout is UI-only; integrate Stripe, Razorpay, or your payment provider.
+4. **Analytics**: Add your analytics (e.g. GA) via `NEXT_PUBLIC_*` or a script in the layout.
+5. **Error monitoring**: In `src/app/error.tsx` and `src/app/global-error.tsx`, uncomment and configure your error reporting (e.g. Sentry).
+6. **HTTPS**: Ensure the app is served over HTTPS (handled by Vercel/Netlify/etc. by default).
+
+## Deployment
+
+### Vercel (recommended)
+
+1. Push the repo to GitHub/GitLab/Bitbucket.
+2. Import the project in [Vercel](https://vercel.com).
+3. Set `NEXT_PUBLIC_SITE_URL` in Project Settings → Environment Variables.
+4. Deploy.
+
+### Other platforms
+
+- **Docker**: Use the official [Next.js Docker example](https://github.com/vercel/next.js/tree/canary/examples/with-docker) and set env vars in the container.
+- **Node**: Run `npm run build && npm start` with `NODE_ENV=production` and `PORT` set as needed.
+
+## Project structure
+
+```
+src/
+├── app/              # App Router pages and layouts
+│   ├── not-found.tsx # 404 page
+│   ├── error.tsx     # Error boundary
+│   ├── global-error.tsx
+│   ├── loading.tsx
+│   ├── robots.ts
+│   ├── sitemap.ts
+│   └── (pages)
+├── components/       # React components
+├── contexts/         # Cart, Wishlist
+├── lib/              # Utils (e.g. formatPrice)
+└── middleware.ts     # Security headers
+```
+
+## License
+
+Private. All rights reserved.

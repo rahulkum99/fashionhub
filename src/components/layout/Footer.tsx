@@ -81,8 +81,8 @@ const Footer = () => {
                 <span className="text-xl font-bold">FashionHub</span>
               </Link>
               <p className="text-muted-foreground mb-6">
-                Your one-stop destination for trendy women's and girls' clothing. 
-                From ethnic wear to western fashion, we've got you covered.
+                Your one-stop destination for trendy women&apos;s and girls&apos; clothing.
+                From ethnic wear to western fashion, we&apos;ve got you covered.
               </p>
               <div className="flex space-x-4">
                 {socialLinks.map((social) => (
